@@ -98,13 +98,14 @@ h2{font-size:1.55rem;font-weight:800;letter-spacing:-.015em;line-height:1.25}
 .ipucu.acik{opacity:1}
 .ipucu strong{display:block;font-weight:700}
 
-/* Tablo */
+/* Tablolar */
 .araclar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0 14px}
 .ara{flex:1 1 260px;max-width:420px;padding:11px 15px;border:1px solid #C9CDD2;border-radius:10px;background:#fff}
 .ara::placeholder{color:var(--bos)}
 .filtre{display:flex;gap:6px;flex-wrap:wrap}
 .filtre button{padding:10px 14px;border-radius:10px;border:1px solid #C9CDD2;background:#fff;font-weight:600;font-size:.9rem}
 .filtre button[aria-pressed="true"]{background:var(--siyah);border-color:var(--siyah);color:#fff}
+.tablo-kart{overflow:hidden}
 .tablo-kap{overflow-x:auto}
 table{width:100%;min-width:980px;border-collapse:collapse;font-size:.92rem}
 thead th{background:var(--siyah);color:#fff;padding:0;font-weight:600;vertical-align:bottom}
@@ -130,29 +131,25 @@ td:last-child{font-weight:700}
 .sonuc-yok{padding:36px 20px;text-align:center;color:var(--soluk)}
 #tabloDipnot{margin-top:12px}
 
-/* Notlar */
-.notlar{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
-.n-kart{padding:22px 24px}
-.n-kart h3{font-size:1.05rem;font-weight:700;margin-bottom:12px}
-.n-kart li.oge+li.oge{margin-top:14px;padding-top:14px;border-top:1px solid var(--cizgi)}
-.n-kart .oge>b{display:block;font-size:.93rem}
-.n-kart .oge p{font-size:.92rem;color:#44484E}
-.tarih{margin-top:6px;font-size:.9rem}
-.tarih li{display:flex;gap:12px;padding:2px 0}
-.tarih span{font-weight:700;color:var(--kirmizi);font-variant-numeric:tabular-nums;flex:none}
-.n-kart.vurgu{grid-column:1/-1;background:var(--siyah);color:#fff}
-.n-kart.vurgu .oge p{color:#D9DBDE;max-width:80ch}
-.n-kart.vurgu h3{color:#F7B5AF}
+/* Temsilciler tablosu */
+#temsilciler .tablo-kart{margin-top:22px}
+.t-liste{min-width:0}
+.t-liste thead th{position:static;text-align:left;padding:13px 20px;font-size:.86rem}
+.t-liste tbody tr{cursor:default}
+.t-liste tbody th,.t-liste tbody td{position:static;text-align:left;padding:12px 20px;min-width:0;max-width:none}
+.rozet{display:inline-block;font-size:.8rem;font-weight:700;padding:3px 11px;border-radius:20px;background:#ECEEF0;color:var(--murekkep);white-space:nowrap}
 
 /* Detay penceresi */
 dialog{margin:auto;border:0;border-radius:18px;width:calc(100% - 32px);max-width:640px;max-height:calc(100vh - 32px);overflow:auto;color:var(--murekkep);box-shadow:0 24px 70px rgba(0,0,0,.4)}
 dialog::backdrop{background:rgba(17,17,17,.65)}
 .d-ust{position:sticky;top:0;z-index:1;background:var(--siyah);color:#fff;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:22px 24px;border-bottom:4px solid var(--kirmizi)}
 .d-ust h2{font-size:1.25rem}
+.d-ust p{margin-top:4px;font-size:.92rem;color:#D5D7DA}
 .kapat{flex:none;width:36px;height:36px;border-radius:9px;background:#333639;color:#fff;font-size:1.3rem;line-height:1;text-align:center}
 .kapat:hover{background:var(--kirmizi)}
 .d-ic{padding:22px 24px 26px}
 .d-ic h3{font-size:1rem;font-weight:700;margin:24px 0 10px}
+.d-ic>p{font-size:.93rem;color:#44484E}
 .mini{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
 .mini div{background:var(--zemin);border-radius:10px;padding:12px}
 .mini dt{font-size:.78rem;color:var(--soluk);line-height:1.3}
@@ -161,8 +158,6 @@ dialog::backdrop{background:rgba(17,17,17,.65)}
 .cubuk i{display:block;height:10px;border-radius:5px;background:#ECEEF0;overflow:hidden}
 .cubuk i span{display:block;height:100%;border-radius:5px}
 .cubuk b{text-align:right;font-variant-numeric:tabular-nums}
-.d-not li.oge+li.oge{margin-top:10px}
-.d-not p,.d-ic>p{font-size:.93rem;color:#44484E}
 
 footer{margin-top:56px;background:var(--siyah);color:#C9CDD2;font-size:.88rem;padding:24px 0}
 
@@ -170,7 +165,6 @@ footer{margin-top:56px;background:var(--siyah);color:#C9CDD2;font-size:.88rem;pa
   .grafikler{grid-template-columns:1fr}
   .g-genis .g-ic{flex-wrap:wrap}
   .g-yan{flex:1 1 100%}
-  .notlar{grid-template-columns:1fr 1fr}
 }
 @media (max-width:680px){
   .kap{padding:0 16px}
@@ -188,9 +182,11 @@ footer{margin-top:56px;background:var(--siyah);color:#C9CDD2;font-size:.88rem;pa
   .g-ic,.g-genis .g-ic{flex-direction:column;align-items:stretch;gap:16px}
   .g-cizim{align-self:center}
   .lg{padding:7px;font-size:.92rem}
-  .notlar{grid-template-columns:1fr}
   tbody th{min-width:170px;max-width:170px;padding-left:14px;font-size:.86rem}
   thead th:first-child button{padding-left:14px}
+  .t-liste thead th,.t-liste tbody th,.t-liste tbody td{padding:11px 8px;font-size:.82rem;line-height:1.4}
+  .t-liste thead th:first-child,.t-liste tbody td:first-child{padding-left:14px}
+  .rozet{font-size:.74rem;padding:2px 8px}
   .mini{grid-template-columns:1fr 1fr}
   .cubuk{grid-template-columns:125px 1fr 36px}
 }
@@ -223,7 +219,8 @@ footer{margin-top:56px;background:var(--siyah);color:#C9CDD2;font-size:.88rem;pa
   .g-genis .g-ic{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:16px}
   .g-yan{flex:1}
   .lg{padding:2px 4px;font-size:11px}
-  .tablo-kart{break-inside:auto;border:0}
+  .tablo-kart{border:0;overflow:visible}
+  #temsilciler .tablo-kart,#universiteler .tablo-kart{margin-top:12px}
   .tablo-kap{overflow:visible}
   table{min-width:0;font-size:10px}
   thead button{padding:6px 4px;font-size:9.5px}
@@ -231,9 +228,9 @@ footer{margin-top:56px;background:var(--siyah);color:#C9CDD2;font-size:.88rem;pa
   thead th:first-child,tbody th,tfoot th{position:static}
   tbody td,tfoot td{padding:6px 4px}
   tbody th,tfoot th,thead th:first-child button{padding:6px 4px 6px 8px;min-width:0;max-width:none;font-size:10px}
+  .t-liste thead th,.t-liste tbody th,.t-liste tbody td{padding:6px 10px;font-size:10.5px}
+  .rozet{font-size:9.5px;padding:1px 8px}
   tr{break-inside:avoid}
-  .notlar{grid-template-columns:repeat(3,1fr);gap:10px}
-  .n-kart{padding:14px}
   footer{margin-top:20px;border-radius:10px;padding:12px 16px}
 }
 </style>
@@ -256,7 +253,7 @@ footer{margin-top:56px;background:var(--siyah);color:#C9CDD2;font-size:.88rem;pa
       <a href="#ozet">Özet</a>
       <a href="#grafikler">Grafikler</a>
       <a href="#universiteler">Üniversiteler</a>
-      <a href="#notlar">Özel notlar</a>
+      <a href="#temsilciler">Temsilciler</a>
     </nav>
     <button class="yazdir" type="button" id="yazdir">Yazdır / PDF</button>
   </div>
@@ -291,12 +288,20 @@ footer{margin-top:56px;background:var(--siyah);color:#C9CDD2;font-size:.88rem;pa
         </table>
       </div>
     </div>
-    <p class="dipnot" id="tabloDipnot"><span class="bos">—</span> Veri iletilmedi veya belirtilmedi; sıfır sayılmaz, sıralamada sona yazılır. &nbsp; <span class="isaret">*</span> Teyit bekliyor. &nbsp; <span class="isaret">†</span> Yalnızca toplam iletildi, birim dağılımı yok.</p>
+    <p class="dipnot" id="tabloDipnot"><span class="bos">—</span> Veri iletilmedi veya belirtilmedi; sıfır sayılmaz, sıralamada sona yazılır. &nbsp; <span class="isaret">†</span> Yalnızca toplam iletildi, birim dağılımı yok.</p>
   </section>
 
-  <section id="notlar">
-    <h2>Özel notlar</h2>
-    <div class="notlar" id="notAlani"></div>
+  <section id="temsilciler">
+    <h2>Marmara Bölge temsilcileri</h2>
+    <p class="aciklama">2026–2027 dönemi üniversite temsilcileri.</p>
+    <div class="kart tablo-kart">
+      <div class="tablo-kap">
+        <table class="t-liste">
+          <thead><tr><th scope="col">İl</th><th scope="col">Üniversite</th><th scope="col">Durum</th><th scope="col">Temsilci</th></tr></thead>
+          <tbody id="temsilciGovde"></tbody>
+        </table>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -316,6 +321,7 @@ const LOGO_SRC = "file:///C:/Users/unler/OneDrive/Desktop/CSV%20logo.png";
 
 /* ==================================================================
    VERİ: Sayfadaki her şey bu diziden hesaplanır.
+   il, temsilci, durum: temsilciler tablosu
    yk, wp, stant, toplanti: Vakıf Excel tablosu
    sosyal, mesleki, bilimsel, digerBirimler, dagilimsiz: üniversite bildirimi
 
@@ -323,111 +329,102 @@ const LOGO_SRC = "file:///C:/Users/unler/OneDrive/Desktop/CSV%20logo.png";
    - Bilinmeyen değer: null (sıfır sayılmaz). Gerçek sıfır: 0
    - digerBirimler: [{ ad, sayi }] veya []
    - dagilimsiz: birim dağılımı olmayan toplam etkinlik sayısı veya null
-   - teyit: dahil olup olmadığı belirsiz alan ("bilimsel" gibi) veya null
-   - notlar.tur: "stant" | "birim" | "adlandirma" | "eksik" | "teyit"
    ================================================================== */
 const UNIVERSITELER = [
   {
-    ad: "Bursa Teknik Üniversitesi", kisa: "Bursa Teknik",
-    yk: 18, wp: 203, stant: 1, toplanti: 3,
-    sosyal: 4, mesleki: 1, bilimsel: 2, digerBirimler: [], dagilimsiz: null, teyit: null,
-    notlar: [{ tur: "stant", metin: "1 stant dönem başında açıldı." }]
-  },
-  {
-    ad: "Bandırma Onyedi Eylül Üniversitesi", kisa: "Bandırma Onyedi Eylül",
-    yk: 26, wp: 500, stant: 3, toplanti: 4,
-    sosyal: 8, mesleki: 4, bilimsel: 7, digerBirimler: [{ ad: "Gönüllü Yönetimi", sayi: 4 }], dagilimsiz: null, teyit: null,
-    notlar: [
-      { tur: "stant", metin: "3 stant açıldı:", tarihler: [
-        { tarih: "21.10.2026", ad: "Tanıtım" },
-        { tarih: "24.10.2026", ad: "Meme kanseri bilgilendirme" },
-        { tarih: "16.12.2026", ad: "Fuaye alanı" }
-      ] },
-      { tur: "adlandirma", metin: "Diğer birim: Gönüllü Yönetimi, 4 etkinlik (gönüllü buluşması ve bölüm tanıtımları)." }
-    ]
-  },
-  {
-    ad: "Sakarya Uygulamalı Bilimler Üniversitesi (SUBÜ)", kisa: "SUBÜ",
-    yk: 29, wp: 333, stant: 2, toplanti: 4,
-    sosyal: 8, mesleki: 5, bilimsel: 1, digerBirimler: [{ ad: "Temsilciler", sayi: 5 }], dagilimsiz: null, teyit: null,
-    notlar: [{ tur: "adlandirma", metin: "Bilimsel etkinlikler “bilimsel basamak” olarak girildi. Diğer birim: Temsilciler, 5 etkinlik." }]
-  },
-  {
-    ad: "Bilecik Şeyh Edebali Üniversitesi", kisa: "Bilecik Şeyh Edebali",
-    yk: 15, wp: 65, stant: 0, toplanti: 2,
-    sosyal: 1, mesleki: null, bilimsel: null, digerBirimler: [], dagilimsiz: null, teyit: null,
-    notlar: [{ tur: "birim", metin: "Yalnızca Sosyal Çalışmalar için 1 etkinlik iletildi; diğer birimler belirtilmedi." }]
-  },
-  {
-    ad: "Kocaeli Sağlık ve Teknoloji Üniversitesi (KOSTÜ)", kisa: "KOSTÜ",
-    yk: 5, wp: 35, stant: 0, toplanti: 0,
-    sosyal: 1, mesleki: 1, bilimsel: 1, digerBirimler: [], dagilimsiz: null, teyit: "bilimsel",
-    notlar: [{ tur: "teyit", metin: "Mesajda “hepsinden 1'er tane” yazılmış. Örnekte sadece Sosyal ve Mesleki Kariyer geçtiği için Bilimsel Akademik'in dahil olup olmadığı teyit edilmeli." }]
-  },
-  {
-    ad: "Tekirdağ Namık Kemal Üniversitesi", kisa: "Tekirdağ Namık Kemal",
-    yk: 39, wp: 416, stant: 2, toplanti: 3,
-    sosyal: 3, mesleki: 3, bilimsel: 0, digerBirimler: [{ ad: "Temsilcilikler", sayi: 3 }], dagilimsiz: null, teyit: null,
-    notlar: [{ tur: "adlandirma", metin: "Diğer birim: Temsilcilikler, 3 etkinlik." }]
-  },
-  {
-    ad: "Sakarya Üniversitesi", kisa: "Sakarya",
-    yk: 70, wp: 522, stant: 3, toplanti: 4,
-    sosyal: 8, mesleki: 2, bilimsel: 1, digerBirimler: [], dagilimsiz: null, teyit: null,
-    notlar: []
-  },
-  {
-    ad: "Bursa Uludağ Üniversitesi", kisa: "Bursa Uludağ",
-    yk: 33, wp: 420, stant: 3, toplanti: 4,
-    sosyal: null, mesleki: null, bilimsel: null, digerBirimler: [], dagilimsiz: 17, teyit: null,
-    notlar: [{ tur: "birim", metin: "Toplam 17 etkinlik iletildi, birim dağılımı yok." }]
-  },
-  {
     ad: "Gebze Teknik Üniversitesi", kisa: "Gebze Teknik",
+    il: "Kocaeli", temsilci: "Ozan ÖZNE", durum: "Devam",
     yk: 17, wp: 220, stant: 1, toplanti: 1,
-    sosyal: 2, mesleki: 4, bilimsel: 2, digerBirimler: [], dagilimsiz: null, teyit: null,
-    notlar: []
-  },
-  {
-    ad: "Çanakkale Onsekiz Mart Üniversitesi", kisa: "Çanakkale Onsekiz Mart",
-    yk: 31, wp: 541, stant: 2, toplanti: 5,
-    sosyal: null, mesleki: null, bilimsel: null, digerBirimler: [], dagilimsiz: 10, teyit: null,
-    notlar: [{ tur: "birim", metin: "1 Eylül itibarıyla toplam 10 etkinlik iletildi, birim dağılımı yok." }]
-  },
-  {
-    ad: "Balıkesir Üniversitesi", kisa: "Balıkesir",
-    yk: 31, wp: 371, stant: 2, toplanti: 3,
-    sosyal: 9, mesleki: 4, bilimsel: 2, digerBirimler: [], dagilimsiz: null, teyit: null,
-    notlar: []
-  },
-  {
-    ad: "Yalova Üniversitesi", kisa: "Yalova",
-    yk: 50, wp: 875, stant: 5, toplanti: 3,
-    sosyal: 5, mesleki: 2, bilimsel: 1, digerBirimler: [], dagilimsiz: null, teyit: null,
-    notlar: []
+    sosyal: 2, mesleki: 4, bilimsel: 2, digerBirimler: [], dagilimsiz: null
   },
   {
     ad: "Kocaeli Üniversitesi", kisa: "Kocaeli",
+    il: "Kocaeli", temsilci: "Muhammed Nurullah YEŞİLMEN", durum: "Devam",
     yk: 100, wp: 962, stant: 5, toplanti: 3,
-    sosyal: 4, mesleki: 8, bilimsel: 2, digerBirimler: [], dagilimsiz: null, teyit: null,
-    notlar: []
+    sosyal: 4, mesleki: 8, bilimsel: 2, digerBirimler: [], dagilimsiz: null
+  },
+  {
+    ad: "Kocaeli Sağlık ve Teknoloji Üniversitesi (KOSTÜ)", kisa: "KOSTÜ",
+    il: "Kocaeli", temsilci: "Güley Nisa AVCI", durum: "Devam",
+    yk: 5, wp: 35, stant: 0, toplanti: 0,
+    sosyal: 1, mesleki: 1, bilimsel: 1, digerBirimler: [], dagilimsiz: null
   },
   {
     ad: "Kırklareli Üniversitesi", kisa: "Kırklareli",
+    il: "Kırklareli", temsilci: "Rüya KORKMAZER", durum: "Devam",
     yk: 20, wp: 205, stant: 1, toplanti: 2,
-    sosyal: 3, mesleki: 0, bilimsel: 0, digerBirimler: [{ ad: "Temsilcilikler Birimi", sayi: 1 }], dagilimsiz: null, teyit: null,
-    notlar: [{ tur: "adlandirma", metin: "Diğer birim: Temsilcilikler Birimi, 1 etkinlik." }]
+    sosyal: 3, mesleki: 0, bilimsel: 0, digerBirimler: [{ ad: "Temsilcilikler Birimi", sayi: 1 }], dagilimsiz: null
+  },
+  {
+    ad: "Bandırma Onyedi Eylül Üniversitesi", kisa: "Bandırma Onyedi Eylül",
+    il: "Balıkesir", temsilci: "Şeval YILMAZ", durum: "Devam",
+    yk: 26, wp: 500, stant: 3, toplanti: 4,
+    sosyal: 8, mesleki: 4, bilimsel: 7, digerBirimler: [{ ad: "Gönüllü Yönetimi", sayi: 4 }], dagilimsiz: null
+  },
+  {
+    ad: "Balıkesir Üniversitesi", kisa: "Balıkesir",
+    il: "Balıkesir", temsilci: "Mehmet İsa DAĞLI", durum: "Devam",
+    yk: 31, wp: 371, stant: 2, toplanti: 3,
+    sosyal: 9, mesleki: 4, bilimsel: 2, digerBirimler: [], dagilimsiz: null
+  },
+  {
+    ad: "Bursa Teknik Üniversitesi", kisa: "Bursa Teknik",
+    il: "Bursa", temsilci: "Meltem ATEŞ", durum: "Devam",
+    yk: 18, wp: 203, stant: 1, toplanti: 3,
+    sosyal: 4, mesleki: 1, bilimsel: 2, digerBirimler: [], dagilimsiz: null
+  },
+  {
+    ad: "Bursa Uludağ Üniversitesi", kisa: "Bursa Uludağ",
+    il: "Bursa", temsilci: "İbrahim Halil KAZ", durum: "Devam",
+    yk: 33, wp: 420, stant: 3, toplanti: 4,
+    sosyal: null, mesleki: null, bilimsel: null, digerBirimler: [], dagilimsiz: 17
+  },
+  {
+    ad: "Bilecik Şeyh Edebali Üniversitesi", kisa: "Bilecik Şeyh Edebali",
+    il: "Bilecik", temsilci: "Hasan YÖRÜK", durum: "Devam",
+    yk: 15, wp: 65, stant: 0, toplanti: 2,
+    sosyal: 1, mesleki: null, bilimsel: null, digerBirimler: [], dagilimsiz: null
+  },
+  {
+    ad: "Çanakkale Onsekiz Mart Üniversitesi", kisa: "Çanakkale Onsekiz Mart",
+    il: "Çanakkale", temsilci: "Oğuzhan ÖZLER", durum: "Devam",
+    yk: 31, wp: 541, stant: 2, toplanti: 5,
+    sosyal: null, mesleki: null, bilimsel: null, digerBirimler: [], dagilimsiz: 10
+  },
+  {
+    ad: "Sakarya Üniversitesi", kisa: "Sakarya",
+    il: "Sakarya", temsilci: "Muhammed Ali ARMAĞAN", durum: "Devam",
+    yk: 70, wp: 522, stant: 3, toplanti: 4,
+    sosyal: 8, mesleki: 2, bilimsel: 1, digerBirimler: [], dagilimsiz: null
+  },
+  {
+    ad: "Sakarya Uygulamalı Bilimler Üniversitesi (SUBÜ)", kisa: "SUBÜ",
+    il: "Sakarya", temsilci: "Buse BAYTAR", durum: "Devam",
+    yk: 29, wp: 333, stant: 2, toplanti: 4,
+    sosyal: 8, mesleki: 5, bilimsel: 1, digerBirimler: [{ ad: "Temsilciler", sayi: 5 }], dagilimsiz: null
+  },
+  {
+    ad: "Tekirdağ Namık Kemal Üniversitesi", kisa: "Tekirdağ Namık Kemal",
+    il: "Tekirdağ", temsilci: "Özlem MUTLU", durum: "Devam",
+    yk: 39, wp: 416, stant: 2, toplanti: 3,
+    sosyal: 3, mesleki: 3, bilimsel: 0, digerBirimler: [{ ad: "Temsilcilikler", sayi: 3 }], dagilimsiz: null
   },
   {
     ad: "Trakya Üniversitesi", kisa: "Trakya",
+    il: "Edirne", temsilci: "Birsu CESUR", durum: "Devam",
     yk: 84, wp: 748, stant: 4, toplanti: 5,
-    sosyal: null, mesleki: null, bilimsel: null, digerBirimler: [], dagilimsiz: 4, teyit: null,
-    notlar: [{ tur: "birim", metin: "Toplam 4 etkinlik iletildi, birim dağılımı yok." }]
+    sosyal: null, mesleki: null, bilimsel: null, digerBirimler: [], dagilimsiz: 4
+  },
+  {
+    ad: "Yalova Üniversitesi", kisa: "Yalova",
+    il: "Yalova", temsilci: "Yasemen Şilan KARTAR", durum: "Devam",
+    yk: 50, wp: 875, stant: 5, toplanti: 3,
+    sosyal: 5, mesleki: 2, bilimsel: 1, digerBirimler: [], dagilimsiz: null
   }
 ];
 
 /* ---------- Ayarlar ---------- */
-const PALET = ["#9B2335","#B07A80","#4A4F57","#C9CDD2","#73787F","#A3A9AF","#F28B82","#5A0C17","#F9C2BC","#1A1A1A","#E5484D","#C8102E","#FF6B5E","#2E3238","#7B4A4F","#D9A5A0","#45292D"];
+const PALET = ["#F9C2BC","#FF6B5E","#73787F","#2E3238","#B07A80","#E5484D","#9B2335","#5A0C17","#C9CDD2","#1A1A1A","#F28B82","#4A4F57","#A3A9AF","#7B4A4F","#C8102E","#D9A5A0","#45292D"];
 
 const BIRIMLER = [
   { alan: "sosyal",     ad: "Sosyal Çalışmalar",               renk: "#C8102E" },
@@ -459,14 +456,6 @@ const KOLONLAR = [
   { alan: "etkinlik", ad: "Toplam Etkinlik" }
 ];
 
-const NOT_TURLERI = [
-  { tur: "stant",      baslik: "Stant tarihleri" },
-  { tur: "birim",      baslik: "Birim dağılımı eksik olanlar" },
-  { tur: "adlandirma", baslik: "Birim adlandırmaları ve diğer birimler" },
-  { tur: "eksik",      baslik: "İletilmeyen sayılar" },
-  { tur: "teyit",      baslik: "Teyit bekleyen kayıt", vurgu: true }
-];
-
 /* ---------- Yardımcılar ---------- */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -476,6 +465,7 @@ const liste = d => new Intl.ListFormat("tr", { type: "conjunction" }).format(d);
 const toplaVarsa = d => { const v = d.filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) : null; };
 const sade = s => s.toLocaleLowerCase("tr-TR").replace(/ı/g, "i").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const BOS = '<span class="bos" title="Veri iletilmedi">—</span>';
+const metinVeyaBos = s => s ? esc(s) : BOS;
 
 /* ---------- Türetilen veri ---------- */
 const VERI = UNIVERSITELER.map((u, i) => {
@@ -510,9 +500,9 @@ function eksikNotu(alan) {
 }
 
 function kpiCiz() {
-  const eksikli = VERI.filter(u => eksikAlanlar(u).length).length;
+  const iller = new Set(VERI.map(u => u.il).filter(Boolean)).size;
   const kartlar = [
-    { ad: "Raporlanan Üniversite Sayısı", d: VERI.length, n: `Birim dağılımı eksik olan üniversite: ${eksikli}` },
+    { ad: "Raporlanan Üniversite Sayısı", d: VERI.length, n: `${iller} ilde` },
     { ad: "Toplam Yönetim Kurulu Üyesi", d: toplam("yk"), n: eksikNotu("yk") },
     { ad: "Toplam Gönüllü Üye (WhatsApp)", d: toplam("wp"), n: eksikNotu("wp"), s: "siyah" },
     { ad: "Toplam Açılan Stant", d: toplam("stant"), n: eksikNotu("stant") },
@@ -526,14 +516,10 @@ function kpiCiz() {
       <div class="kpi-not">${esc(k.n)}</div>
     </div>`).join("");
 
-  const parca = [];
   const dagilimsiz = VERI.filter(u => u.dagilimsiz != null);
-  if (dagilimsiz.length) parca.push(`Birim dağılımı iletilmeyen ${sayi(toplam("dagilimsiz"))} etkinlik toplama dahildir (${dagilimsiz.map(u => `${u.kisa}: ${u.dagilimsiz}`).join(", ")}).`);
-  VERI.filter(u => u.teyit).forEach(u => {
-    const b = BIRIMLER.find(x => x.alan === u.teyit);
-    parca.push(`Teyit bekleyen ${u.kisa} kaydı ${u.etkinlik} etkinlik olarak sayılmıştır; ${b.ad} dahil değilse genel toplam ${sayi(toplam("etkinlik") - u[u.teyit])} olur.`);
-  });
-  $("kpiDipnot").textContent = parca.length ? "* " + parca.join(" ") : "";
+  $("kpiDipnot").textContent = dagilimsiz.length
+    ? `* Birim dağılımı iletilmeyen ${sayi(toplam("dagilimsiz"))} etkinlik toplama dahildir (${dagilimsiz.map(u => `${u.kisa}: ${u.dagilimsiz}`).join(", ")}).`
+    : "";
 }
 
 /* ---------- Grafikler ---------- */
@@ -567,14 +553,13 @@ function grafikDipnot(g) {
     const eksik = VERI.filter(u => u[g.alan] == null), sifir = VERI.filter(u => u[g.alan] === 0);
     if (eksik.length) s.push(`Veri iletilmediği için grafiğe dahil edilmedi: ${liste(eksik.map(u => u.ad))}.`);
     if (sifir.length) s.push(`Sayısı 0 olduğu için dilimi yok: ${liste(sifir.map(u => u.ad))}.`);
-    if (!s.length) s.push("Tüm üniversitelerin verisi grafiğe dahildir.");
   } else {
     VERI.filter(u => u.dagilimsiz == null).forEach(u => {
       const e = ANA_BIRIMLER.filter(b => u[b.alan] == null).map(b => b.ad);
       if (e.length) s.push(`${u.ad}: ${liste(e)} verisi iletilmedi, grafiğe dahil edilmedi.`);
     });
-    VERI.filter(u => u.teyit).forEach(u => s.push(`${u.ad}: ${u.etkinlik} etkinlik dahildir; ${BIRIMLER.find(b => b.alan === u.teyit).ad} kaydı teyit bekliyor.`));
   }
+  if (!s.length) s.push("Tüm üniversitelerin verisi grafiğe dahildir.");
   return s.map(x => `<p>${esc(x)}</p>`).join("");
 }
 
@@ -649,15 +634,13 @@ function grafikleriCiz() {
   });
 }
 
-/* ---------- Tablo ---------- */
+/* ---------- Üniversite tablosu ---------- */
 const durum = { alan: null, yon: 1, ara: "", filtre: "tumu" };
 
 function hucre(u, alan) {
   if (u[alan] == null) return BOS;
-  let im = "";
-  if (u.teyit && ["sosyal", "mesleki", "bilimsel", "etkinlik"].includes(alan)) im = "*";
-  if (alan === "etkinlik" && u.dagilimsiz != null) im = "†";
-  return sayi(u[alan]) + (im ? `<span class="isaret">${im}</span>` : "");
+  const im = alan === "etkinlik" && u.dagilimsiz != null ? '<span class="isaret">†</span>' : "";
+  return sayi(u[alan]) + im;
 }
 
 function tabloCiz() {
@@ -720,15 +703,15 @@ function tabloKur() {
   tabloCiz();
 }
 
-/* ---------- Özel notlar ---------- */
-const notIcerik = n => `<p>${esc(n.metin)}</p>` + (n.tarihler
-  ? `<ul class="tarih">${n.tarihler.map(t => `<li><span>${esc(t.tarih)}</span>${esc(t.ad)}</li>`).join("")}</ul>` : "");
-
-function notlariCiz() {
-  $("notAlani").innerHTML = NOT_TURLERI.map(t => {
-    const ogeler = VERI.flatMap(u => u.notlar.filter(n => n.tur === t.tur).map(n => `<li class="oge"><b>${esc(u.ad)}</b>${notIcerik(n)}</li>`));
-    return ogeler.length ? `<article class="kart n-kart${t.vurgu ? " vurgu" : ""}"><h3>${esc(t.baslik)}</h3><ul>${ogeler.join("")}</ul></article>` : "";
-  }).join("");
+/* ---------- Temsilciler tablosu ---------- */
+function temsilcileriCiz() {
+  $("temsilciGovde").innerHTML = VERI.map(u => `
+    <tr>
+      <td>${metinVeyaBos(u.il)}</td>
+      <th scope="row">${esc(u.ad)}</th>
+      <td>${u.durum ? `<span class="rozet">${esc(u.durum)}</span>` : BOS}</td>
+      <td>${metinVeyaBos(u.temsilci)}</td>
+    </tr>`).join("");
 }
 
 /* ---------- Detay penceresi ---------- */
@@ -739,23 +722,25 @@ function detayAc(i) {
   ipucuKapat();
   const mini = [["YK üyesi", "yk"], ["Gönüllü (WhatsApp)", "wp"], ["Stant", "stant"], ["YK toplantısı", "toplanti"], ["Toplam etkinlik", "etkinlik"]];
   const satirlar = [
-    ...ANA_BIRIMLER.map(b => ({ ad: b.ad, d: u[b.alan], renk: b.renk, im: u.teyit ? "*" : "" })),
-    ...u.digerBirimler.map(b => ({ ad: b.ad, d: b.sayi, renk: "#5A0C17", im: "" })),
-    ...(u.dagilimsiz != null ? [{ ad: "Dağılımı belirtilmeyen", d: u.dagilimsiz, renk: "#A3A9AF", im: "" }] : [])
+    ...ANA_BIRIMLER.map(b => ({ ad: b.ad, d: u[b.alan], renk: b.renk })),
+    ...u.digerBirimler.map(b => ({ ad: b.ad, d: b.sayi, renk: "#5A0C17" })),
+    ...(u.dagilimsiz != null ? [{ ad: "Dağılımı belirtilmeyen", d: u.dagilimsiz, renk: "#A3A9AF" }] : [])
   ];
   const eksik = eksikAlanlar(u);
 
   $("detayIc").innerHTML = `
     <div class="d-ust">
-      <h2 id="detayBaslik">${esc(u.ad)}</h2>
+      <div>
+        <h2 id="detayBaslik">${esc(u.ad)}</h2>
+        ${u.il ? `<p>İl: ${esc(u.il)}</p>` : ""}
+        ${u.temsilci ? `<p>Temsilci: ${esc(u.temsilci)}</p>` : ""}
+      </div>
       <button type="button" class="kapat" data-kapat aria-label="Pencereyi kapat">×</button>
     </div>
     <div class="d-ic">
       <dl class="mini">${mini.map(([ad, alan]) => `<div><dt>${ad}</dt><dd>${hucre(u, alan)}</dd></div>`).join("")}</dl>
       <h3>Etkinliklerin birim dağılımı</h3>
-      ${satirlar.map(s => `<div class="cubuk"><span>${esc(s.ad)}</span><i>${s.d ? `<span style="width:${s.d / u.etkinlik * 100}%;background:${s.renk}"></span>` : ""}</i><b>${s.d == null ? BOS : sayi(s.d) + (s.im ? `<span class="isaret">${s.im}</span>` : "")}</b></div>`).join("")}
-      <h3>Özel notlar</h3>
-      ${u.notlar.length ? `<ul class="d-not">${u.notlar.map(n => `<li class="oge">${notIcerik(n)}</li>`).join("")}</ul>` : "<p>Ek not yok.</p>"}
+      ${satirlar.map(s => `<div class="cubuk"><span>${esc(s.ad)}</span><i>${s.d ? `<span style="width:${s.d / u.etkinlik * 100}%;background:${s.renk}"></span>` : ""}</i><b>${s.d == null ? BOS : sayi(s.d)}</b></div>`).join("")}
       ${eksik.length ? `<h3>Eksik veriler</h3><p>${esc(liste(eksik))}</p>` : ""}
     </div>`;
   pencere.showModal();
@@ -773,7 +758,7 @@ $("yazdir").addEventListener("click", () => window.print());
 kpiCiz();
 grafikleriCiz();
 tabloKur();
-notlariCiz();
+temsilcileriCiz();
 </script>
 </body>
 </html>
