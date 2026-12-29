@@ -1,1 +1,1 @@
-https://erenunler.github.io/cansagl-g-_vakf-_marmara_verileri/
+https://erenunler.github.io/cansagligi-_vakfi-_marmara_verileri/
